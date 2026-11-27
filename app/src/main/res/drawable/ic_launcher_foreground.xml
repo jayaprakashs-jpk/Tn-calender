@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A calendar sheet with a lamp flame, drawn inside the 66dp adaptive icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFF8EC"
+        android:pathData="M32,34h44a4,4 0,0 1,4 4v36a4,4 0,0 1,-4 4h-44a4,4 0,0 1,-4 -4v-36a4,4 0,0 1,4 -4z" />
+    <path
+        android:fillColor="#F2C14E"
+        android:pathData="M28,38a4,4 0,0 1,4 -4h44a4,4 0,0 1,4 4v8h-52z" />
+    <path
+        android:fillColor="#8B1A1A"
+        android:pathData="M38,28h4v10h-4zM66,28h4v10h-4z" />
+    <path
+        android:fillColor="#C0392B"
+        android:pathData="M54,50c4,5 7,9 7,13a7,7 0,0 1,-14 0c0,-4 3,-8 7,-13z" />
+    <path
+        android:fillColor="#F2C14E"
+        android:pathData="M54,57c2,2.5 3,4.5 3,6.5a3,3 0,0 1,-6 0c0,-2 1,-4 3,-6.5z" />
+    <path
+        android:fillColor="#8B1A1A"
+        android:pathData="M42,70h24a2,2 0,0 1,0 4h-24a2,2 0,0 1,0 -4z" />
+</vector>

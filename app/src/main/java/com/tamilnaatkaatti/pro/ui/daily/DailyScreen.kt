@@ -9,6 +9,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
@@ -29,10 +30,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tamilnaatkaatti.pro.data.prefs.AppSettings
@@ -43,6 +46,9 @@ import com.tamilnaatkaatti.pro.ui.common.Fmt
 import com.tamilnaatkaatti.pro.ui.i18n.LocalLanguage
 import com.tamilnaatkaatti.pro.ui.i18n.S
 import com.tamilnaatkaatti.pro.ui.i18n.tr
+import com.tamilnaatkaatti.pro.share.ShareHelper
+import com.tamilnaatkaatti.pro.ui.theme.LocalSheetPalette
+import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -56,6 +62,9 @@ fun DailyScreen(viewModel: MainViewModel, settings: AppSettings) {
     val holidayInfo by viewModel.holidayInfo.collectAsStateWithLifecycle()
     val pagerState = rememberPagerState(initialPage = CalendarRange.dayIndex(selected)) { CalendarRange.dayCount }
     var showPicker by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val palette = LocalSheetPalette.current
 
     // Outside change (Today button, date picker, month grid tap) moves the pager.
     LaunchedEffect(selected) {
@@ -92,6 +101,14 @@ fun DailyScreen(viewModel: MainViewModel, settings: AppSettings) {
                     }
                 },
                 actions = {
+                    IconButton(onClick = {
+                        scope.launch {
+                            val data = viewModel.dayForShare(selected) ?: return@launch
+                            ShareHelper.shareDailySheet(context, data.panchangam, data.events, lang, palette)
+                        }
+                    }) {
+                        Icon(Icons.Filled.Share, contentDescription = tr(S.shareSheet))
+                    }
                     IconButton(onClick = { showPicker = true }) {
                         Icon(Icons.Filled.DateRange, contentDescription = tr(S.pickDate))
                     }

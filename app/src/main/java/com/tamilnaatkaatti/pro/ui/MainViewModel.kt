@@ -15,6 +15,8 @@ import com.tamilnaatkaatti.pro.engine.panchangam.DayPanchangam
 import com.tamilnaatkaatti.pro.engine.panchangam.DaySummary
 import com.tamilnaatkaatti.pro.engine.panchangam.KalamMode
 import com.tamilnaatkaatti.pro.engine.panchangam.Locations
+import com.tamilnaatkaatti.pro.engine.panchangam.Rasi
+import com.tamilnaatkaatti.pro.notify.DailyNotifier
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -84,7 +86,30 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
 
     fun setLanguage(value: AppLanguage) = viewModelScope.launch { container.settingsRepository.setLanguage(value) }
     fun setTheme(value: ThemeChoice) = viewModelScope.launch { container.settingsRepository.setTheme(value) }
-    fun setLocation(id: String) = viewModelScope.launch { container.settingsRepository.setLocation(id) }
+    fun setLocation(id: String) = viewModelScope.launch {
+        container.settingsRepository.setLocation(id)
+        val s = settings.value
+        if (s != null && s.dailyNotification) {
+            DailyNotifier.schedule(container.appContext, s.notificationHour, s.notificationMinute, id, replace = true)
+        }
+    }
+    fun setMyRasi(value: Rasi) = viewModelScope.launch { container.settingsRepository.setMyRasi(value) }
+
+    fun setDailyNotification(enabled: Boolean, hour: Int, minute: Int) = viewModelScope.launch {
+        container.settingsRepository.setDailyNotification(enabled, hour, minute)
+        if (enabled) {
+            DailyNotifier.ensureChannel(container.appContext)
+            DailyNotifier.schedule(container.appContext, hour, minute, settings.value?.locationId ?: "chennai", replace = true)
+        } else {
+            DailyNotifier.cancel(container.appContext)
+        }
+    }
+
+    /** Loads a day with the current settings, for the share card. */
+    suspend fun dayForShare(date: LocalDate): DayData? {
+        val s = settings.value ?: return null
+        return loadDay(date, s.locationId, s.kalamMode)
+    }
     fun setKalamMode(value: KalamMode) = viewModelScope.launch { container.settingsRepository.setKalamMode(value) }
 
     companion object {

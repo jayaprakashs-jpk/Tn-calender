@@ -162,8 +162,9 @@ private fun MonthPage(viewModel: MainViewModel, settings: AppSettings, month: Ye
 @Composable
 private fun TamilMonthsLine(data: MonthData) {
     val pal = LocalSheetPalette.current
-    val months = data.days.map { it.tamilDate.month }.distinct().joinToString(" – ") { tr(it) }
-    val years = data.days.map { it.tamilDate.yearName }.distinct().joinToString(" / ") { tr(it) }
+    val lang = LocalLanguage.current
+    val months = data.days.map { it.tamilDate.month }.distinct().joinToString(" – ") { it.text(lang) }
+    val years = data.days.map { it.tamilDate.yearName }.distinct().joinToString(" / ") { it.text(lang) }
     Text(
         "$months · $years ${tr(S.year)}",
         modifier = Modifier.fillMaxWidth(),

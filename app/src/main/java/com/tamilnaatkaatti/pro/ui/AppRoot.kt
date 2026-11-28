@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -23,9 +24,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel as composeViewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -33,7 +36,15 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.tamilnaatkaatti.pro.data.prefs.AppSettings
+import com.tamilnaatkaatti.pro.TamilNaatkaattiApp
 import com.tamilnaatkaatti.pro.engine.panchangam.Label
+import com.tamilnaatkaatti.pro.ui.astro.AstroGuideScreen
+import com.tamilnaatkaatti.pro.ui.astro.AstroHubScreen
+import com.tamilnaatkaatti.pro.ui.astro.AstroRoutes
+import com.tamilnaatkaatti.pro.ui.astro.AstroViewModel
+import com.tamilnaatkaatti.pro.ui.astro.GuruPeyarchiScreen
+import com.tamilnaatkaatti.pro.ui.astro.PoruthamScreen
+import com.tamilnaatkaatti.pro.ui.astro.RasipalanScreen
 import com.tamilnaatkaatti.pro.ui.daily.DailyScreen
 import com.tamilnaatkaatti.pro.ui.i18n.LocalLanguage
 import com.tamilnaatkaatti.pro.ui.i18n.S
@@ -54,6 +65,7 @@ private data class Tab(val route: String, val label: Label, val icon: ImageVecto
 private val tabs = listOf(
     Tab(Routes.DAILY, S.daily, Icons.Filled.Home),
     Tab(Routes.MONTHLY, S.monthly, Icons.Filled.DateRange),
+    Tab(AstroRoutes.HUB, S.astrology, Icons.Filled.Star),
     Tab(Routes.SETTINGS, S.settings, Icons.Filled.Settings),
 )
 
@@ -90,6 +102,9 @@ private fun SystemBarIcons(darkTheme: Boolean) {
 @Composable
 private fun AppScaffold(viewModel: MainViewModel, settings: AppSettings) {
     val navController = rememberNavController()
+    val container = (LocalContext.current.applicationContext as TamilNaatkaattiApp).container
+    val astroViewModel: AstroViewModel = composeViewModel(factory = AstroViewModel.factory(container))
+    val selectedDate by viewModel.selectedDate.collectAsStateWithLifecycle()
     Scaffold(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -107,6 +122,17 @@ private fun AppScaffold(viewModel: MainViewModel, settings: AppSettings) {
                     navController.navigateToTab(Routes.DAILY)
                 })
             }
+            composable(AstroRoutes.HUB) { AstroHubScreen(onOpen = { navController.navigate(it) }) }
+            composable(AstroRoutes.RASIPALAN) {
+                RasipalanScreen(
+                    astroViewModel, settings, selectedDate,
+                    onPickRasi = { viewModel.setMyRasi(it) },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(AstroRoutes.GURU) { GuruPeyarchiScreen(astroViewModel, settings, onBack = { navController.popBackStack() }) }
+            composable(AstroRoutes.PORUTHAM) { PoruthamScreen(astroViewModel, onBack = { navController.popBackStack() }) }
+            composable(AstroRoutes.GUIDE) { AstroGuideScreen(astroViewModel, onBack = { navController.popBackStack() }) }
             composable(Routes.SETTINGS) { SettingsScreen(viewModel, settings) }
         }
     }
@@ -119,7 +145,7 @@ private fun BottomBar(navController: NavHostController) {
     NavigationBar {
         tabs.forEach { tab ->
             NavigationBarItem(
-                selected = route == tab.route,
+                selected = route == tab.route || (route?.startsWith(tab.route + "/") == true),
                 onClick = { navController.navigateToTab(tab.route) },
                 icon = { Icon(tab.icon, contentDescription = null) },
                 label = { Text(tr(tab.label)) },

@@ -16,7 +16,17 @@ Phase 1 is in this repo:
 - `app/src/main/assets/holidays_2026_2027.json` with 431 events.
 - GitHub Actions workflow that runs the engine tests and builds `app-debug.apk`.
 
-Phase 2 and Phase 3 features are not built yet.
+Phase 2 is in this repo too:
+
+- Rasipalan for all 12 rasis: daily, weekly, monthly, yearly. Worked out from real transits (gochara), not random text.
+- Guru Peyarchi Palangal: every Jupiter rasi change in 2026 and 2027, with the result for each rasi.
+- Thirumana Porutham: the 10 poruthams from the girl's and boy's star and rasi.
+- Astrology guide: 36 searchable questions and answers in Tamil and English.
+- Share Daily Sheet: draws the day as a 1080 x 1600 PNG and opens the share sheet (WhatsApp and others).
+- Daily morning notification at a time you pick, with Tamil date, Nalla Neram, Rahu Kalam and festival.
+- 4 themes, applied to the app and to the share image.
+
+Phase 3 (Moi, Chit, Invoice, Age, Expiry, Water, Notes, Sounds, Backup) is not built yet. Its database tables already exist.
 
 ## Get the APK
 
@@ -36,6 +46,19 @@ Local build: `./gradlew :engine:test :app:assembleDebug` (needs JDK 17 and the A
 
 The tests check the engine against real published times. These include the 2026 eclipse new and full moons, the March equinox, the December solstice and the Drik sankranti times.
 
+## How the rasipalan works
+
+Nothing is made up per day. The app finds where each graha really is, counts the house from your birth rasi, and shows the classical result for that house from `app/src/main/assets/rasipalan_rules.json`.
+
+- Daily: the Moon at sunrise. House 8 is flagged as Chandrashtamam.
+- Weekly: the Moon for each of the 7 days, with good and careful days.
+- Monthly: the Sun's house, plus the daily Moon count.
+- Yearly: Jupiter, Saturn, Rahu and Ketu, with Ezharai, Ashtama and Ardhashtama Sani.
+
+Jupiter, Saturn and Rahu are tested against the 2026 Drik dates. Guru into Kadagam on 2 Jun 2026 and into Simmam on 31 Oct 2026 both land within an hour. Rahu into Magaram on 5 Dec 2026 lands within 2 hours.
+
+Limits: gochara only. It does not know your lagnam or dasa periods, so it cannot match a personal horoscope reading.
+
 ## Known gaps
 
 - **Drik vs Vakya.** The engine uses the Drik (Thirukanitha) method. Many printed Tamil calendars use Vakya. They can be one day apart. Example: Thai 1 2026 is 14 Jan by Drik, but the Govt Pongal holiday is 15 Jan.
@@ -44,6 +67,9 @@ The tests check the engine against real published times. These include the 2026 
 - **Vasthu days** follow the fixed Tamil dates, so the Drik vs Vakya gap can move them by a day. No pooja time is given.
 - **2027 Govt list.** Telugu New Year, Mahaveer Jayanthi, Krishna Jayanthi and Vinayagar Chathurthi 2027 are computed dates and marked `tentative`. Check them against G.O.(Ms.) No. 613.
 - **Muslim holidays** depend on moon sighting.
+- **Porutham** checks stars and rasis only. Some rules (Rasi, Vasiyam, Stree Deergham cut-offs) differ between families and books. The rules are plain code in `engine/.../astrology/Porutham.kt`.
+- **Notification time** uses WorkManager. Android can delay it by a few minutes in battery saver. Exact alarms would need an extra permission.
+- **Vakya Guru Peyarchi** dates are weeks apart from Drik ones (for 2026 Vakya says 26 May). The app shows Drik.
 
 ## Editing the holiday file
 
@@ -59,6 +85,8 @@ The tests check the engine against real published times. These include the 2026 
 - `tentative`: true if the date is not final
 - `tag`, `note`: optional
 
-If the file has a mistake, the app still opens. It shows an error in Settings and on the daily sheet.
+The same goes for `rasipalan_rules.json` (result text for each house) and `astro_guide.json` (the Q&A guide).
+
+If a file has a mistake, the app still opens. It shows an error in Settings and on the daily sheet.
 
 To rebuild the file from the engine rules, run `./gradlew :engine:generateHolidaySeed`. This **overwrites** hand edits. The Govt list lives in `engine/src/test/.../seed/HolidaySeedGenerator.kt`.

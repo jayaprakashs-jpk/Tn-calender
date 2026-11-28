@@ -1,0 +1,471 @@
+{
+ "version": 1,
+ "notes": [
+  "Rasipalan rules for Tamil Naatkaatti Pro. Edit the ta/en text freely.",
+  "Each list gives the classical gochara (transit) result for a graha in house 1 to 12, counted from the birth rasi (house 1 = the birth rasi itself).",
+  "score: 1 good, 0 mixed, -1 hard. Scores drive the colour and the weekly, monthly and yearly summary.",
+  "Daily palan uses the Moon at sunrise. Monthly uses the Sun plus the daily Moon. Yearly uses Jupiter, Saturn, Rahu and Ketu.",
+  "Every list must keep houses 1 to 12 exactly once, and summary must keep scores -1, 0 and 1."
+ ],
+ "moon": [
+  {
+   "house": 1,
+   "score": 1,
+   "ta": "மன நிம்மதி, நல்ல உணவு, உடல் நலம் சிறக்கும் நாள்.",
+   "en": "A calm day. Good food, good health and peace of mind."
+  },
+  {
+   "house": 2,
+   "score": -1,
+   "ta": "செலவு கூடும். பேச்சில் கவனம் தேவை.",
+   "en": "Spending goes up. Watch your words."
+  },
+  {
+   "house": 3,
+   "score": 1,
+   "ta": "முயற்சிகள் வெற்றி பெறும். தைரியம் கூடும்.",
+   "en": "Your efforts work out. You feel bold."
+  },
+  {
+   "house": 4,
+   "score": -1,
+   "ta": "மனக் கவலை, பயம் வரலாம். வீட்டில் பொறுமை தேவை.",
+   "en": "Worry or fear may come. Be patient at home."
+  },
+  {
+   "house": 5,
+   "score": -1,
+   "ta": "திட்டங்களில் தடை வரலாம். குழந்தைகள் விஷயத்தில் கவனம்.",
+   "en": "Plans may hit a block. Take care with children."
+  },
+  {
+   "house": 6,
+   "score": 1,
+   "ta": "நோய் நீங்கும். எதிர்ப்புகளை வெல்வீர்கள். பணவரவு உண்டு.",
+   "en": "Health improves. You beat your rivals. Money comes in."
+  },
+  {
+   "house": 7,
+   "score": 1,
+   "ta": "நண்பர்கள், துணையின் ஆதரவு கிடைக்கும். மதிப்பு கூடும்.",
+   "en": "Friends and partner support you. People respect you."
+  },
+  {
+   "house": 8,
+   "score": -1,
+   "ta": "சந்திராஷ்டமம். புதிய வேலைகள், பெரிய முடிவுகள், நீண்ட பயணம் தவிர்க்கவும்.",
+   "en": "Chandrashtamam. Avoid new work, big decisions and long trips."
+  },
+  {
+   "house": 9,
+   "score": -1,
+   "ta": "சோர்வு, தடைகள் வரலாம். பெரியவர்களிடம் பணிவாக இருங்கள்.",
+   "en": "You may feel tired and hit delays. Be humble with elders."
+  },
+  {
+   "house": 10,
+   "score": 1,
+   "ta": "வேலையில் வெற்றி, நினைத்தது நடக்கும்.",
+   "en": "Work goes well. Things happen the way you want."
+  },
+  {
+   "house": 11,
+   "score": 1,
+   "ta": "லாபம், மகிழ்ச்சி, நல்ல செய்தி வரும் நாள்.",
+   "en": "A day of gains, joy and good news."
+  },
+  {
+   "house": 12,
+   "score": -1,
+   "ta": "வீண் செலவு, அலைச்சல் வரலாம். ஓய்வு எடுங்கள்.",
+   "en": "Wasted money or running around. Get some rest."
+  }
+ ],
+ "sun": [
+  {
+   "house": 1,
+   "score": -1,
+   "ta": "உடல் சோர்வு, கோபம், அலைச்சல் வரலாம்.",
+   "en": "Tiredness, anger and running around."
+  },
+  {
+   "house": 2,
+   "score": -1,
+   "ta": "பணத்தில் இழப்பு, கண் தொல்லை, வாக்குவாதம் வரலாம்.",
+   "en": "Money loss, eye trouble or arguments."
+  },
+  {
+   "house": 3,
+   "score": 1,
+   "ta": "பதவி, பணம், உடல் நலம் கூடும். நல்ல மாதம்.",
+   "en": "Position, money and health improve. A good month."
+  },
+  {
+   "house": 4,
+   "score": -1,
+   "ta": "வீட்டில் சலசலப்பு, உடல் நலக் குறைவு.",
+   "en": "Trouble at home and weak health."
+  },
+  {
+   "house": 5,
+   "score": -1,
+   "ta": "மனக் குழப்பம். பிள்ளைகள் விஷயத்தில் கவனம்.",
+   "en": "A confused mind. Take care with children."
+  },
+  {
+   "house": 6,
+   "score": 1,
+   "ta": "எதிரிகளை வெல்வீர்கள். உடல் நலம் சீராகும்.",
+   "en": "You beat your rivals. Health settles down."
+  },
+  {
+   "house": 7,
+   "score": -1,
+   "ta": "பயணக் களைப்பு, வயிற்றுத் தொல்லை, துணையுடன் கருத்து வேறுபாடு.",
+   "en": "Travel strain, stomach trouble, clashes with your partner."
+  },
+  {
+   "house": 8,
+   "score": -1,
+   "ta": "பயம், உடல் நலக் குறைவு, தேவையற்ற பிரச்சினைகள்.",
+   "en": "Fear, poor health and needless trouble."
+  },
+  {
+   "house": 9,
+   "score": -1,
+   "ta": "தடைகள், பெரியவர்களுடன் கருத்து வேறுபாடு.",
+   "en": "Delays and clashes with elders."
+  },
+  {
+   "house": 10,
+   "score": 1,
+   "ta": "வேலையில் பாராட்டு, பதவி உயர்வு வாய்ப்பு.",
+   "en": "Praise at work and a chance to move up."
+  },
+  {
+   "house": 11,
+   "score": 1,
+   "ta": "லாபம், மரியாதை, ஆசைகள் நிறைவேறும்.",
+   "en": "Gains and respect. Wishes come true."
+  },
+  {
+   "house": 12,
+   "score": -1,
+   "ta": "செலவுகள் கூடும். இடமாற்றம் வரலாம்.",
+   "en": "Costs go up. A move may come."
+  }
+ ],
+ "jupiter": [
+  {
+   "house": 1,
+   "score": 0,
+   "ta": "ஜென்ம குரு. இடமாற்றம், செலவு, மனக் கவலை வரலாம். பொறுமை வேண்டும்.",
+   "en": "Guru in your own rasi. Moves, costs and worry may come. Be patient."
+  },
+  {
+   "house": 2,
+   "score": 1,
+   "ta": "பணவரவு, குடும்ப மகிழ்ச்சி, இனிய பேச்சு. நல்ல காலம்.",
+   "en": "Money comes in. Family is happy. A good time."
+  },
+  {
+   "house": 3,
+   "score": -1,
+   "ta": "முயற்சிகளில் தாமதம், இடமாற்றம், நண்பர்களால் அலைச்சல்.",
+   "en": "Efforts get delayed. Moves and running around for friends."
+  },
+  {
+   "house": 4,
+   "score": -1,
+   "ta": "வீடு, வாகனம், தாய் விஷயத்தில் கவலை வரலாம்.",
+   "en": "Worry about home, vehicle or mother."
+  },
+  {
+   "house": 5,
+   "score": 1,
+   "ta": "குழந்தை பாக்கியம், சுப காரியங்கள், புத்தி தெளிவு.",
+   "en": "Good news about children, happy events, a clear mind."
+  },
+  {
+   "house": 6,
+   "score": -1,
+   "ta": "கடன், உடல் நலக் குறைவு, எதிர்ப்பு. கவனமாக இருங்கள்.",
+   "en": "Debt, weak health and opposition. Be careful."
+  },
+  {
+   "house": 7,
+   "score": 1,
+   "ta": "திருமணம், கூட்டுத் தொழில், பயணம் நன்மை தரும்.",
+   "en": "Marriage, partnerships and travel bring good results."
+  },
+  {
+   "house": 8,
+   "score": -1,
+   "ta": "சிரமங்கள், உடல் நலம், பண இழப்பில் கவனம்.",
+   "en": "Hard times. Watch your health and money."
+  },
+  {
+   "house": 9,
+   "score": 1,
+   "ta": "அதிர்ஷ்டம், தந்தை ஆதரவு, ஆன்மிக பயணம். சிறந்த காலம்.",
+   "en": "Luck, father's support and holy trips. A great time."
+  },
+  {
+   "house": 10,
+   "score": 0,
+   "ta": "வேலையில் அழுத்தம், பணி மாற்றம் வரலாம். உழைப்புக்கு பலன் உண்டு.",
+   "en": "Work pressure or a job change. Hard work still pays."
+  },
+  {
+   "house": 11,
+   "score": 1,
+   "ta": "லாபம், ஆசைகள் நிறைவேறும், மூத்தவர்கள் உதவி.",
+   "en": "Gains, wishes come true, help from elders."
+  },
+  {
+   "house": 12,
+   "score": -1,
+   "ta": "வீண் செலவு, தூரப் பயணம். சேமிப்பில் கவனம்.",
+   "en": "Wasted money and long trips. Guard your savings."
+  }
+ ],
+ "saturn": [
+  {
+   "house": 1,
+   "score": -1,
+   "ta": "ஜென்ம சனி (ஏழரைச் சனியின் உச்சம்). உடல் நலம், மன அமைதியில் கவனம்.",
+   "en": "Janma Sani, the peak of Ezharai Sani. Look after your health and peace of mind."
+  },
+  {
+   "house": 2,
+   "score": -1,
+   "ta": "பாத சனி. குடும்பம், பணம், பேச்சில் கவனம்.",
+   "en": "Paadha Sani. Take care with family, money and words."
+  },
+  {
+   "house": 3,
+   "score": 1,
+   "ta": "சனி நன்மை தரும் இடம். வெற்றி, தைரியம், பணவரவு.",
+   "en": "Sani is kind here. Success, courage and money."
+  },
+  {
+   "house": 4,
+   "score": -1,
+   "ta": "அர்த்தாஷ்டம சனி. வீடு, தாய், வாகனத்தில் கவனம்.",
+   "en": "Ardhashtama Sani. Take care of home, mother and vehicles."
+  },
+  {
+   "house": 5,
+   "score": -1,
+   "ta": "மனக் குழப்பம், பிள்ளைகள் விஷயத்தில் கவலை.",
+   "en": "A troubled mind and worry about children."
+  },
+  {
+   "house": 6,
+   "score": 1,
+   "ta": "எதிரிகளை வெல்வீர்கள். கடன் குறையும். உடல் நலம் சீராகும்.",
+   "en": "You beat your rivals. Debts go down. Health settles."
+  },
+  {
+   "house": 7,
+   "score": -1,
+   "ta": "கண்டச் சனி. துணை, கூட்டுத் தொழிலில் பொறுமை தேவை.",
+   "en": "Kandaka Sani. Be patient with your partner and business partners."
+  },
+  {
+   "house": 8,
+   "score": -1,
+   "ta": "அஷ்டம சனி. உடல் நலம், பயணம், முதலீட்டில் மிகுந்த கவனம்.",
+   "en": "Ashtama Sani. Be very careful with health, travel and investments."
+  },
+  {
+   "house": 9,
+   "score": -1,
+   "ta": "தடைகள், தந்தை உடல் நலத்தில் கவனம்.",
+   "en": "Delays. Look after your father's health."
+  },
+  {
+   "house": 10,
+   "score": 0,
+   "ta": "கடின உழைப்பு தேவை. பொறுப்பு கூடும். பலன் தாமதமாக வரும்.",
+   "en": "Hard work is needed. More duties. Results come late."
+  },
+  {
+   "house": 11,
+   "score": 1,
+   "ta": "லாபம், நிலையான வருமானம், ஆசைகள் நிறைவேறும்.",
+   "en": "Gains, steady income and wishes come true."
+  },
+  {
+   "house": 12,
+   "score": -1,
+   "ta": "விரய சனி (ஏழரைச் சனியின் தொடக்கம்). செலவு, அலைச்சல் கூடும்.",
+   "en": "Viraya Sani, the start of Ezharai Sani. More costs and running around."
+  }
+ ],
+ "rahu": [
+  {
+   "house": 1,
+   "score": -1,
+   "ta": "குழப்பம், உடல் நலக் குறைவு. அவசர முடிவுகள் வேண்டாம்.",
+   "en": "Confusion and weak health. No rushed decisions."
+  },
+  {
+   "house": 2,
+   "score": -1,
+   "ta": "குடும்பத்தில் சலசலப்பு, பேச்சில் கவனம்.",
+   "en": "Family friction. Watch your words."
+  },
+  {
+   "house": 3,
+   "score": 1,
+   "ta": "தைரியம், வெற்றி, புதிய வாய்ப்புகள்.",
+   "en": "Courage, success and new chances."
+  },
+  {
+   "house": 4,
+   "score": -1,
+   "ta": "வீட்டில் அமைதிக் குறைவு, தாய் உடல் நலத்தில் கவனம்.",
+   "en": "Less peace at home. Look after your mother's health."
+  },
+  {
+   "house": 5,
+   "score": -1,
+   "ta": "மனக் குழப்பம், பிள்ளைகள் விஷயத்தில் கவனம்.",
+   "en": "A confused mind. Take care with children."
+  },
+  {
+   "house": 6,
+   "score": 1,
+   "ta": "எதிரிகளை வெல்வீர்கள். வழக்குகளில் வெற்றி.",
+   "en": "You beat your rivals. Court matters go your way."
+  },
+  {
+   "house": 7,
+   "score": -1,
+   "ta": "துணையுடன் கருத்து வேறுபாடு, கூட்டுத் தொழிலில் கவனம்.",
+   "en": "Clashes with your partner. Care in partnerships."
+  },
+  {
+   "house": 8,
+   "score": -1,
+   "ta": "எதிர்பாராத பிரச்சினைகள், உடல் நலத்தில் கவனம்.",
+   "en": "Sudden problems. Look after your health."
+  },
+  {
+   "house": 9,
+   "score": -1,
+   "ta": "தடைகள், பெரியவர்களுடன் கருத்து வேறுபாடு.",
+   "en": "Delays and clashes with elders."
+  },
+  {
+   "house": 10,
+   "score": 0,
+   "ta": "வேலையில் மாற்றம், புதிய முயற்சிகள். கவனமாக செயல்படுங்கள்.",
+   "en": "Change at work and new tries. Act with care."
+  },
+  {
+   "house": 11,
+   "score": 1,
+   "ta": "லாபம், எதிர்பாராத பணவரவு.",
+   "en": "Gains and money you did not expect."
+  },
+  {
+   "house": 12,
+   "score": -1,
+   "ta": "வீண் செலவு, தூக்கக் குறைவு, தூரப் பயணம்.",
+   "en": "Wasted money, poor sleep, long trips."
+  }
+ ],
+ "ketu": [
+  {
+   "house": 1,
+   "score": -1,
+   "ta": "உடல் சோர்வு, மனக் குழப்பம். ஆன்மிகம் உதவும்.",
+   "en": "Tiredness and confusion. Prayer helps."
+  },
+  {
+   "house": 2,
+   "score": -1,
+   "ta": "பணம், குடும்பத்தில் கவனம்.",
+   "en": "Take care with money and family."
+  },
+  {
+   "house": 3,
+   "score": 1,
+   "ta": "தைரியம், வெற்றி, நல்ல செய்தி.",
+   "en": "Courage, success and good news."
+  },
+  {
+   "house": 4,
+   "score": -1,
+   "ta": "வீட்டில் அமைதிக் குறைவு.",
+   "en": "Less peace at home."
+  },
+  {
+   "house": 5,
+   "score": -1,
+   "ta": "மனக் கவலை, பிள்ளைகள் விஷயத்தில் கவனம்.",
+   "en": "Worry. Take care with children."
+  },
+  {
+   "house": 6,
+   "score": 1,
+   "ta": "நோய், எதிர்ப்பு நீங்கும்.",
+   "en": "Illness and opposition fade away."
+  },
+  {
+   "house": 7,
+   "score": -1,
+   "ta": "துணை உடல் நலம், உறவில் கவனம்.",
+   "en": "Look after your partner's health and the bond."
+  },
+  {
+   "house": 8,
+   "score": -1,
+   "ta": "எதிர்பாராத சிரமங்கள். கவனமாக இருங்கள்.",
+   "en": "Sudden hard times. Be careful."
+  },
+  {
+   "house": 9,
+   "score": -1,
+   "ta": "தந்தை, பெரியவர்கள் விஷயத்தில் கவனம்.",
+   "en": "Take care with father and elders."
+  },
+  {
+   "house": 10,
+   "score": 0,
+   "ta": "வேலையில் ஆர்வம் குறையலாம். பொறுமை வேண்டும்.",
+   "en": "Less interest in work. Be patient."
+  },
+  {
+   "house": 11,
+   "score": 1,
+   "ta": "லாபம், ஆசைகள் நிறைவேறும்.",
+   "en": "Gains. Wishes come true."
+  },
+  {
+   "house": 12,
+   "score": 0,
+   "ta": "ஆன்மிக ஈடுபாடு, தீர்த்த யாத்திரை. செலவில் கவனம்.",
+   "en": "Time for prayer and pilgrimage. Watch spending."
+  }
+ ],
+ "summary": [
+  {
+   "score": 1,
+   "ta": "இந்தக் காலம் உங்களுக்குச் சாதகமானது. புதிய முயற்சிகளைத் தொடங்கலாம்.",
+   "en": "This period is on your side. A good time to start new things."
+  },
+  {
+   "score": 0,
+   "ta": "கலவையான காலம். திட்டமிட்டு நிதானமாகச் செயல்படுங்கள்.",
+   "en": "A mixed period. Plan well and move steady."
+  },
+  {
+   "score": -1,
+   "ta": "சோதனையான காலம். பெரிய ரிஸ்க் வேண்டாம். இறை நம்பிக்கை துணை நிற்கும்.",
+   "en": "A testing period. Avoid big risks. Faith will help you through."
+  }
+ ]
+}

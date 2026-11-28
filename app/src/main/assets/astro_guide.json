@@ -1,0 +1,481 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "basics",
+   "ta": "அடிப்படை",
+   "en": "Basics"
+  },
+  {
+   "id": "panchangam",
+   "ta": "பஞ்சாங்கம்",
+   "en": "Panchangam"
+  },
+  {
+   "id": "times",
+   "ta": "நல்ல / கெட்ட நேரம்",
+   "en": "Good and bad times"
+  },
+  {
+   "id": "gochara",
+   "ta": "கிரகப் பெயர்ச்சி",
+   "en": "Transits"
+  },
+  {
+   "id": "marriage",
+   "ta": "திருமணப் பொருத்தம்",
+   "en": "Marriage matching"
+  },
+  {
+   "id": "viratham",
+   "ta": "விரதங்கள்",
+   "en": "Virathams"
+  },
+  {
+   "id": "app",
+   "ta": "இந்த செயலி",
+   "en": "This app"
+  }
+ ],
+ "entries": [
+  {
+   "id": "panchangam_five",
+   "category": "basics",
+   "qTa": "பஞ்சாங்கம் என்றால் என்ன?",
+   "qEn": "What is a panchangam?",
+   "aTa": "பஞ்சாங்கம் என்பது ஐந்து அங்கங்கள்: வாரம், திதி, நட்சத்திரம், யோகம், கரணம். இவை சூரியன், சந்திரன் நிலையிலிருந்து கணக்கிடப்படுகின்றன.",
+   "aEn": "Panchangam means five parts: weekday, thithi, natchathiram, yogam and karanam. They are worked out from where the Sun and Moon are.",
+   "tags": [
+    "pancha",
+    "anga"
+   ]
+  },
+  {
+   "id": "rasi",
+   "category": "basics",
+   "qTa": "ராசி என்றால் என்ன?",
+   "qEn": "What is a rasi?",
+   "aTa": "வான வட்டத்தை 30 பாகை கொண்ட 12 பகுதிகளாகப் பிரித்தால் ஒவ்வொன்றும் ஒரு ராசி. பிறந்த போது சந்திரன் இருந்த ராசியே உங்கள் ஜென்ம ராசி.",
+   "aEn": "The sky circle is split into 12 parts of 30 degrees each. Each part is a rasi. The rasi the Moon was in when you were born is your birth rasi.",
+   "tags": [
+    "moon sign",
+    "janma"
+   ]
+  },
+  {
+   "id": "nakshatra",
+   "category": "basics",
+   "qTa": "நட்சத்திரம் என்றால் என்ன?",
+   "qEn": "What is a natchathiram?",
+   "aTa": "வான வட்டத்தை 27 சம பகுதிகளாகப் பிரித்தால் ஒவ்வொன்றும் 13° 20′ கொண்ட ஒரு நட்சத்திரம். ஒவ்வொன்றுக்கும் 4 பாதங்கள் உண்டு.",
+   "aEn": "Split the sky circle into 27 equal parts and each one, 13° 20′ wide, is a natchathiram (star). Each has 4 padams (quarters).",
+   "tags": [
+    "star",
+    "padam",
+    "pada"
+   ]
+  },
+  {
+   "id": "ayanamsa",
+   "category": "basics",
+   "qTa": "அயனாம்சம் என்றால் என்ன?",
+   "qEn": "What is ayanamsa?",
+   "aTa": "மேற்கத்திய (சாயன) ராசிக்கும் இந்திய (நிராயன) ராசிக்கும் உள்ள வித்தியாசம். இப்போது சுமார் 24° 14′. இந்த செயலி லஹிரி அயனாம்சம் பயன்படுத்துகிறது.",
+   "aEn": "The gap between the western (tropical) zodiac and the Indian (sidereal) zodiac. It is about 24° 14′ now. This app uses the Lahiri ayanamsa.",
+   "tags": [
+    "lahiri",
+    "sidereal",
+    "nirayana"
+   ]
+  },
+  {
+   "id": "tamil_month",
+   "category": "basics",
+   "qTa": "தமிழ் மாதம் எப்போது பிறக்கும்?",
+   "qEn": "When does a Tamil month begin?",
+   "aTa": "சூரியன் புதிய ராசியில் நுழையும் நேரம் சங்கராந்தி. அது சூரிய அஸ்தமனத்திற்கு முன் என்றால் அன்றே மாதப் பிறப்பு. பின் என்றால் மறுநாள்.",
+   "aEn": "The moment the Sun enters a new rasi is the sankranti. If it is before sunset, the month begins that day. If after, it begins the next day.",
+   "tags": [
+    "sankranti",
+    "maasa pirappu"
+   ]
+  },
+  {
+   "id": "tamil_year",
+   "category": "basics",
+   "qTa": "தமிழ் வருடப் பெயர்கள் எப்படி வருகின்றன?",
+   "qEn": "How do Tamil year names work?",
+   "aTa": "60 வருடங்கள் கொண்ட சுழற்சி. பிரபவ முதல் அட்சய வரை. சித்திரை 1 அன்று புதிய வருடம் தொடங்கும். 2026-27 பராபவ வருடம்.",
+   "aEn": "There is a cycle of 60 years, from Prabhava to Akshaya. Each new year starts on Chithirai 1. 2026-27 is Parabhava.",
+   "tags": [
+    "samvatsara",
+    "60 years"
+   ]
+  },
+  {
+   "id": "thithi",
+   "category": "panchangam",
+   "qTa": "திதி என்றால் என்ன?",
+   "qEn": "What is a thithi?",
+   "aTa": "சந்திரன் சூரியனை விட 12 பாகை முன்னேறும் காலம் ஒரு திதி. ஒரு மாதத்தில் 30 திதிகள். வளர்பிறை 15, தேய்பிறை 15.",
+   "aEn": "A thithi is the time the Moon takes to move 12 degrees ahead of the Sun. A month has 30 thithis: 15 in Valarpirai (waxing) and 15 in Theipirai (waning).",
+   "tags": [
+    "tithi",
+    "lunar day"
+   ]
+  },
+  {
+   "id": "paksha",
+   "category": "panchangam",
+   "qTa": "வளர்பிறை, தேய்பிறை என்றால்?",
+   "qEn": "What are Valarpirai and Theipirai?",
+   "aTa": "அமாவாசை முதல் பௌர்ணமி வரை வளர்பிறை (சுக்ல பட்சம்). பௌர்ணமி முதல் அமாவாசை வரை தேய்பிறை (கிருஷ்ண பட்சம்).",
+   "aEn": "New moon to full moon is Valarpirai (Shukla paksha). Full moon to new moon is Theipirai (Krishna paksha).",
+   "tags": [
+    "shukla",
+    "krishna",
+    "waxing",
+    "waning"
+   ]
+  },
+  {
+   "id": "yogam",
+   "category": "panchangam",
+   "qTa": "யோகம் என்றால் என்ன?",
+   "qEn": "What is yogam?",
+   "aTa": "சூரியன், சந்திரன் இரண்டின் நிராயன பாகைகளின் கூட்டுத்தொகையை 13° 20′ பகுதிகளாகப் பிரித்தால் 27 யோகங்கள். விஷ்கம்பம், அதிகண்டம், வியதீபாதம், வைதிருதி போன்றவை சுப காரியங்களுக்குத் தவிர்க்கப்படும்.",
+   "aEn": "Add the sidereal degrees of the Sun and the Moon, then split into 13° 20′ parts. That gives 27 yogams. Vishkambha, Athiganda, Vyathipatha, Vaidhruthi and a few others are avoided for good events.",
+   "tags": [
+    "yoga",
+    "nithya yoga"
+   ]
+  },
+  {
+   "id": "karanam",
+   "category": "panchangam",
+   "qTa": "கரணம் என்றால் என்ன?",
+   "qEn": "What is karanam?",
+   "aTa": "ஒரு திதியின் பாதி ஒரு கரணம். 11 கரணங்கள் உண்டு. பத்திரை (விஷ்டி) கரணம் சுப காரியங்களுக்கு ஆகாது.",
+   "aEn": "Half a thithi is one karanam. There are 11 karanams. Vishti (Bhadra) is avoided for good events.",
+   "tags": [
+    "karana",
+    "vishti",
+    "bhadra"
+   ]
+  },
+  {
+   "id": "nokku",
+   "category": "panchangam",
+   "qTa": "மேல் நோக்கு, கீழ் நோக்கு, சம நோக்கு நாள் என்றால்?",
+   "qEn": "What are Mel, Keel and Sama Nokku Naal?",
+   "aTa": "அன்றைய நட்சத்திரத்தைப் பொறுத்தது. மேல் நோக்கு நாள்: கட்டடம், கொடிமரம் போன்ற மேலே எழும் வேலைகள். கீழ் நோக்கு நாள்: கிணறு, அஸ்திவாரம். சம நோக்கு நாள்: பயணம், வாகனம், விவசாயம்.",
+   "aEn": "It depends on the day's star. Mel Nokku (upward): building, raising a flagpole. Keel Nokku (downward): digging wells, foundations. Sama Nokku (level): travel, vehicles, farming.",
+   "tags": [
+    "urdhva",
+    "adho",
+    "tiryak"
+   ]
+  },
+  {
+   "id": "chandrashtamam",
+   "category": "panchangam",
+   "qTa": "சந்திராஷ்டமம் என்றால் என்ன?",
+   "qEn": "What is Chandrashtamam?",
+   "aTa": "உங்கள் ஜென்ம ராசிக்கு 8 ஆம் ராசியில் சந்திரன் இருக்கும் சுமார் 2¼ நாட்கள். புதிய வேலைகள், முக்கிய முடிவுகளைத் தவிர்ப்பது வழக்கம்.",
+   "aEn": "The roughly 2¼ days when the Moon is in the 8th rasi from your birth rasi. People avoid new work and big decisions then.",
+   "tags": [
+    "8th",
+    "ashtama"
+   ]
+  },
+  {
+   "id": "rahu_kalam",
+   "category": "times",
+   "qTa": "ராகு காலம் எப்படி கணக்கிடப்படுகிறது?",
+   "qEn": "How is Rahu Kalam worked out?",
+   "aTa": "பகல் நேரத்தை 8 சம பாகங்களாகப் பிரித்து, கிழமையைப் பொறுத்து ஒரு பாகம் ராகு காலம். பாரம்பரிய காலண்டர்கள் காலை 6 முதல் மாலை 6 வரை கணக்கிடும். உதாரணம்: திங்கள் காலை 7.30–9.00.",
+   "aEn": "Daytime is split into 8 equal parts, and one part is Rahu Kalam depending on the weekday. Printed calendars use 6 AM to 6 PM. Example: Monday 7:30 to 9:00 AM.",
+   "tags": [
+    "rahukalam",
+    "rahu"
+   ]
+  },
+  {
+   "id": "yamagandam",
+   "category": "times",
+   "qTa": "எமகண்டம், குளிகை என்றால்?",
+   "qEn": "What are Yamagandam and Kuligai?",
+   "aTa": "இவையும் பகலின் 8 பாகங்களில் கிழமைக்கு ஏற்ற ஒரு பாகம். எமகண்டம் சுப காரியங்களுக்கு ஆகாது. குளிகையில் செய்தது மீண்டும் நடக்கும் என்பது நம்பிக்கை; அதனால் நல்ல காரியங்களுக்கு ஏற்றது, இறுதிச் சடங்கு போன்றவற்றுக்கு ஆகாது.",
+   "aEn": "These are also one of the 8 day parts, set by weekday. Yamagandam is avoided for good events. What is done in Kuligai is believed to repeat, so it suits good things but not funerals.",
+   "tags": [
+    "yama",
+    "gulika",
+    "kuligai"
+   ]
+  },
+  {
+   "id": "gowri",
+   "category": "times",
+   "qTa": "கௌரி பஞ்சாங்கம் என்றால் என்ன?",
+   "qEn": "What is Gowri Panchangam?",
+   "aTa": "பகலையும் இரவையும் தலா 8 பாகங்களாகப் பிரித்து அமிர்தம், உத்தி, லாபம், தனம், சுகம் (நல்லவை) மற்றும் ரோகம், சோரம், விஷம் (தவிர்க்க வேண்டியவை) என்று பெயரிடுவது.",
+   "aEn": "Day and night are each split into 8 parts. Each part is named Amirdham, Uthi, Laabam, Dhanam, Sugam (good) or Rogam, Soram, Visham (avoid).",
+   "tags": [
+    "gowri nalla neram"
+   ]
+  },
+  {
+   "id": "nalla_neram",
+   "category": "times",
+   "qTa": "நல்ல நேரம் இந்த செயலியில் எப்படி?",
+   "qEn": "How does this app pick Nalla Neram?",
+   "aTa": "கௌரி பஞ்சாங்கத்தின் நல்ல பாகங்களில் ராகு காலம், எமகண்டம் இல்லாதவை நல்ல நேரமாகக் காட்டப்படுகின்றன. காலை (மதியம் 12 வரை), மாலை எனப் பிரிக்கப்படுகிறது.",
+   "aEn": "It takes the good Gowri parts that do not clash with Rahu Kalam or Yamagandam. It shows them as morning (until noon) and evening.",
+   "tags": [
+    "good time"
+   ]
+  },
+  {
+   "id": "soolam",
+   "category": "times",
+   "qTa": "சூலம், பரிகாரம் என்றால்?",
+   "qEn": "What are Soolam and Parigaram?",
+   "aTa": "கிழமையைப் பொறுத்து பயணம் தவிர்க்க வேண்டிய திசை சூலம். தவிர்க்க முடியாவிட்டால் பரிகாரப் பொருளை உண்டு அல்லது தொட்டுக் கிளம்புவது வழக்கம். உதாரணம்: ஞாயிறு மேற்கு, வெல்லம்.",
+   "aEn": "Soolam is the direction to avoid for travel on a weekday. If you must go, people eat or touch the parigaram item first. Example: Sunday, West, jaggery.",
+   "tags": [
+    "direction",
+    "travel"
+   ]
+  },
+  {
+   "id": "guru_peyarchi",
+   "category": "gochara",
+   "qTa": "குரு பெயர்ச்சி என்றால் என்ன?",
+   "qEn": "What is Guru Peyarchi?",
+   "aTa": "குரு (வியாழன்) ஒரு ராசியிலிருந்து அடுத்த ராசிக்கு மாறுவது. சுமார் ஒரு வருடத்திற்கு ஒரு முறை. ஜென்ம ராசிக்கு 2, 5, 7, 9, 11 ஆம் இடங்களில் குரு இருப்பது நன்மை.",
+   "aEn": "Guru (Jupiter) moving from one rasi to the next, about once a year. Guru in the 2nd, 5th, 7th, 9th or 11th from your birth rasi is good.",
+   "tags": [
+    "jupiter",
+    "transit"
+   ]
+  },
+  {
+   "id": "sani_peyarchi",
+   "category": "gochara",
+   "qTa": "ஏழரைச் சனி என்றால் என்ன?",
+   "qEn": "What is Ezharai Sani?",
+   "aTa": "சனி உங்கள் ஜென்ம ராசிக்கு 12, 1, 2 ஆம் இடங்களில் இருக்கும் சுமார் 7½ வருடங்கள். 8 ஆம் இடம் அஷ்டம சனி, 4 ஆம் இடம் அர்த்தாஷ்டம சனி.",
+   "aEn": "The roughly 7½ years when Saturn is in the 12th, 1st and 2nd from your birth rasi. Saturn in the 8th is Ashtama Sani, in the 4th is Ardhashtama Sani.",
+   "tags": [
+    "saturn",
+    "sade sati",
+    "ashtama"
+   ]
+  },
+  {
+   "id": "rahu_ketu",
+   "category": "gochara",
+   "qTa": "ராகு கேது பெயர்ச்சி என்றால்?",
+   "qEn": "What is Rahu Ketu Peyarchi?",
+   "aTa": "ராகுவும் கேதுவும் எப்போதும் எதிர் எதிர் ராசிகளில் பின்னோக்கி நகரும். சுமார் 18 மாதங்களுக்கு ஒரு முறை ராசி மாறும். 3, 6, 11 ஆம் இடங்கள் நன்மை.",
+   "aEn": "Rahu and Ketu are always opposite each other and move backwards. They change rasi about every 18 months. The 3rd, 6th and 11th houses are good for them.",
+   "tags": [
+    "nodes"
+   ]
+  },
+  {
+   "id": "rasipalan_method",
+   "category": "gochara",
+   "qTa": "இந்த செயலியின் ராசி பலன் எப்படி கணக்கிடப்படுகிறது?",
+   "qEn": "How does this app work out rasipalan?",
+   "aTa": "இது கோசார முறை. கிரகம் உண்மையில் இருக்கும் ராசியை உங்கள் ஜென்ம ராசியிலிருந்து எண்ணி, அந்த இடத்திற்கான பாரம்பரிய பலனைக் காட்டுகிறது. தினசரி: சந்திரன். மாதம்: சூரியன். வருடம்: குரு, சனி, ராகு, கேது. ஜாதகத்தின் தசா புக்தி கணக்கில் இல்லை.",
+   "aEn": "It uses gochara (transits). It finds the rasi where each graha really is, counts from your birth rasi, and shows the classical result for that house. Daily: Moon. Monthly: Sun. Yearly: Jupiter, Saturn, Rahu, Ketu. Your personal dasa periods are not included.",
+   "tags": [
+    "gochara",
+    "method",
+    "palan"
+   ]
+  },
+  {
+   "id": "ten_porutham",
+   "category": "marriage",
+   "qTa": "பத்து பொருத்தங்கள் எவை?",
+   "qEn": "What are the 10 poruthams?",
+   "aTa": "தினம், கணம், மகேந்திரம், ஸ்திரீ தீர்க்கம், யோனி, ராசி, ராசி அதிபதி, வசியம், ரஜ்ஜு, வேதை. இவை பெண், ஆண் நட்சத்திரம், ராசியிலிருந்து பார்க்கப்படுகின்றன.",
+   "aEn": "Dinam, Ganam, Mahendram, Stree Deergham, Yoni, Rasi, Rasi Athipathi, Vasiyam, Rajju and Vedhai. They are checked from the girl's and boy's star and rasi.",
+   "tags": [
+    "porutham",
+    "matching",
+    "kalyanam"
+   ]
+  },
+  {
+   "id": "rajju",
+   "category": "marriage",
+   "qTa": "ரஜ்ஜு பொருத்தம் ஏன் முக்கியம்?",
+   "qEn": "Why is Rajju so important?",
+   "aTa": "இருவரின் நட்சத்திரமும் ஒரே ரஜ்ஜுவில் (பாதம், கடி, நாபி, கண்டம், சிரசு) இருந்தால் ரஜ்ஜு இல்லை. பல ஜோதிடர்கள் ரஜ்ஜு இல்லாத பொருத்தத்தை ஏற்பதில்லை.",
+   "aEn": "If both stars are in the same rajju (foot, hip, navel, neck or head), Rajju fails. Many astrologers will not accept a match without Rajju.",
+   "tags": [
+    "rajju dosham"
+   ]
+  },
+  {
+   "id": "vedhai",
+   "category": "marriage",
+   "qTa": "வேதைப் பொருத்தம் என்றால்?",
+   "qEn": "What is Vedhai?",
+   "aTa": "சில நட்சத்திர ஜோடிகள் ஒன்றுக்கொன்று வேதை (தடை). உதாரணம்: அஸ்வினி – கேட்டை. வேதை இருந்தால் பொருத்தம் இல்லை.",
+   "aEn": "Some star pairs block each other. Example: Aswini and Kettai. If there is Vedhai, the match fails.",
+   "tags": [
+    "vedha"
+   ]
+  },
+  {
+   "id": "dinam",
+   "category": "marriage",
+   "qTa": "தினப் பொருத்தம் எப்படி பார்ப்பது?",
+   "qEn": "How is Dinam checked?",
+   "aTa": "பெண் நட்சத்திரம் முதல் ஆண் நட்சத்திரம் வரை எண்ணி 9 ஆல் வகுத்தால் மீதி 2, 4, 6, 8 அல்லது 0 என்றால் பொருத்தம்.",
+   "aEn": "Count from the girl's star to the boy's. Divide by 9. If the remainder is 2, 4, 6, 8 or 0, it matches.",
+   "tags": [
+    "tara"
+   ]
+  },
+  {
+   "id": "porutham_limit",
+   "category": "marriage",
+   "qTa": "பொருத்தம் மட்டும் போதுமா?",
+   "qEn": "Is star matching enough?",
+   "aTa": "இல்லை. நட்சத்திரப் பொருத்தம் ஒரு தொடக்கம் மட்டுமே. செவ்வாய் தோஷம், தசா சந்தி, ஜாதக அமைப்பு போன்றவற்றை ஜோதிடர் முழு ஜாதகத்தில் பார்ப்பார்.",
+   "aEn": "No. Star matching is only a first check. An astrologer also looks at Sevvai dosham, dasa periods and the full chart.",
+   "tags": [
+    "sevvai dosham",
+    "horoscope"
+   ]
+  },
+  {
+   "id": "amavasai",
+   "category": "viratham",
+   "qTa": "அமாவாசை விரதம் ஏன்?",
+   "qEn": "Why keep Amavasai viratham?",
+   "aTa": "அமாவாசை முன்னோர்களுக்கு தர்ப்பணம் செய்யும் நாள். ஆடி, தை, மகாளய அமாவாசைகள் மிக முக்கியம்.",
+   "aEn": "Amavasai (new moon) is the day for tharpanam to ancestors. Aadi, Thai and Mahalaya Amavasai matter most.",
+   "tags": [
+    "new moon",
+    "tharpanam"
+   ]
+  },
+  {
+   "id": "ekadasi",
+   "category": "viratham",
+   "qTa": "ஏகாதசி விரதம் என்றால்?",
+   "qEn": "What is Ekadasi viratham?",
+   "aTa": "ஒவ்வொரு பட்சத்தின் 11 ஆம் திதி. பெருமாளுக்கு உகந்த நாள். மார்கழி வளர்பிறை ஏகாதசி வைகுண்ட ஏகாதசி.",
+   "aEn": "The 11th thithi of each paksha, dear to Lord Vishnu. The Margazhi Valarpirai Ekadasi is Vaikunta Ekadasi.",
+   "tags": [
+    "vishnu",
+    "perumal"
+   ]
+  },
+  {
+   "id": "pradosham",
+   "category": "viratham",
+   "qTa": "பிரதோஷம் எப்போது?",
+   "qEn": "When is Pradosham?",
+   "aTa": "திரயோதசி திதி மாலை சூரிய அஸ்தமன நேரத்தில் இருக்கும் நாள். சிவனுக்கு உகந்தது. மாலை 4.30 முதல் 6 மணி வழிபாடு.",
+   "aEn": "The day the Thirayodasi thithi runs at sunset. It is dear to Lord Siva. Worship is around 4:30 to 6 PM.",
+   "tags": [
+    "siva",
+    "trayodashi"
+   ]
+  },
+  {
+   "id": "sankatahara",
+   "category": "viratham",
+   "qTa": "சங்கடஹர சதுர்த்தி எப்போது?",
+   "qEn": "When is Sankatahara Chathurthi?",
+   "aTa": "தேய்பிறை சதுர்த்தி சந்திர உதய நேரத்தில் இருக்கும் நாள். விநாயகருக்கு விரதம் இருந்து சந்திரனைப் பார்த்து முடிப்பது வழக்கம்.",
+   "aEn": "The day the Theipirai Chathurthi runs at moonrise. People fast for Lord Vinayagar and break the fast after seeing the Moon.",
+   "tags": [
+    "ganesha",
+    "vinayagar",
+    "chaturthi"
+   ]
+  },
+  {
+   "id": "sasti",
+   "category": "viratham",
+   "qTa": "சஷ்டி விரதம் என்றால்?",
+   "qEn": "What is Sasti viratham?",
+   "aTa": "வளர்பிறை சஷ்டி முருகனுக்கு உகந்த நாள். ஐப்பசியில் வரும் கந்த சஷ்டி மிகப் பெரிய விழா.",
+   "aEn": "Valarpirai Sasti is dear to Lord Murugan. Kanda Sasti in Aippasi is the biggest one.",
+   "tags": [
+    "murugan",
+    "skanda"
+   ]
+  },
+  {
+   "id": "karthigai",
+   "category": "viratham",
+   "qTa": "கிருத்திகை விரதம் என்றால்?",
+   "qEn": "What is Karthigai viratham?",
+   "aTa": "கார்த்திகை நட்சத்திர நாள் முருகனுக்கு உகந்தது. கார்த்திகை மாத கார்த்திகை தீப நாள் மிக விசேஷம்.",
+   "aEn": "The day of the Karthigai star is dear to Lord Murugan. Karthigai Deepam in the month of Karthigai is the big one.",
+   "tags": [
+    "krittika",
+    "murugan"
+   ]
+  },
+  {
+   "id": "sivarathiri",
+   "category": "viratham",
+   "qTa": "மாத சிவராத்திரி என்றால்?",
+   "qEn": "What is Masa Sivarathiri?",
+   "aTa": "தேய்பிறை சதுர்த்தசி இரவு நேரத்தில் இருக்கும் நாள். மாசி மாதம் வருவது மகா சிவராத்திரி.",
+   "aEn": "The day the Theipirai Chathurdasi runs at midnight. The one in Maasi is Maha Sivarathiri.",
+   "tags": [
+    "siva",
+    "shivaratri"
+   ]
+  },
+  {
+   "id": "drik_vakya",
+   "category": "app",
+   "qTa": "வாக்கிய பஞ்சாங்கத்துடன் ஏன் வேறுபாடு?",
+   "qEn": "Why does it differ from my Vakya calendar?",
+   "aTa": "இந்த செயலி திருக்கணித (Drik) முறையில் நவீன வானியல் கணக்கீடு செய்கிறது. வாக்கிய பஞ்சாங்கம் பழைய வாக்கியங்களைப் பயன்படுத்துகிறது. சில நாட்களில் ஒரு நாள் வேறுபாடு வரலாம். உதாரணம்: 2026 தை 1 திருக்கணிதப்படி ஜனவரி 14, அரசு பொங்கல் ஜனவரி 15.",
+   "aEn": "This app uses the Thirukanitha (Drik) method with modern astronomy. Vakya panchangams use old verse tables. On some days they differ by one day. Example: Thai 1 2026 is 14 Jan by Drik, while the Govt Pongal holiday is 15 Jan.",
+   "tags": [
+    "vakya",
+    "drik",
+    "thirukanitha",
+    "difference"
+   ]
+  },
+  {
+   "id": "kalam_mode",
+   "category": "app",
+   "qTa": "பாரம்பரிய நேரம், சூரிய உதய நேரம் என்ன வித்தியாசம்?",
+   "qEn": "What is the difference between traditional and sunrise time?",
+   "aTa": "பாரம்பரிய முறை காலை 6 முதல் மாலை 6 வரை 8 பாகங்கள் (அச்சிட்ட காலண்டர் போல). சூரிய உதய முறை உண்மையான உதயம் முதல் அஸ்தமனம் வரை பிரிக்கிறது. அமைப்புகளில் மாற்றலாம்.",
+   "aEn": "Traditional mode splits 6 AM to 6 PM into 8 parts, like printed calendars. Sunrise mode splits the real sunrise to sunset. Change it in Settings.",
+   "tags": [
+    "settings",
+    "sunrise"
+   ]
+  },
+  {
+   "id": "edit_files",
+   "category": "app",
+   "qTa": "விடுமுறை, ராசி பலன் உரையை மாற்ற முடியுமா?",
+   "qEn": "Can I change the holiday or rasipalan text?",
+   "aTa": "ஆம். assets கோப்புறையில் உள்ள holidays_2026_2027.json, rasipalan_rules.json, astro_guide.json கோப்புகளை மாற்றி செயலியை மீண்டும் உருவாக்கலாம்.",
+   "aEn": "Yes. Edit holidays_2026_2027.json, rasipalan_rules.json and astro_guide.json in the assets folder, then build the app again.",
+   "tags": [
+    "json",
+    "edit"
+   ]
+  }
+ ]
+}

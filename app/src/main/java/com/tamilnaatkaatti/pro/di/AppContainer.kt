@@ -2,6 +2,7 @@ package com.tamilnaatkaatti.pro.di
 
 import android.content.Context
 import com.tamilnaatkaatti.pro.core.EntitlementManager
+import com.tamilnaatkaatti.pro.data.backup.BackupRepository
 import com.tamilnaatkaatti.pro.data.db.AppDatabase
 import com.tamilnaatkaatti.pro.data.prefs.SettingsRepository
 import com.tamilnaatkaatti.pro.data.repo.AstrologyRepository
@@ -18,4 +19,5 @@ class AppContainer(context: Context) {
     val panchangamRepository: PanchangamRepository by lazy { PanchangamRepository() }
     val entitlementManager: EntitlementManager by lazy { EntitlementManager() }
     val astrologyRepository: AstrologyRepository by lazy { AstrologyRepository(appContext, panchangamRepository) }
+    val backupRepository: BackupRepository by lazy { BackupRepository(appContext, database) }
 }

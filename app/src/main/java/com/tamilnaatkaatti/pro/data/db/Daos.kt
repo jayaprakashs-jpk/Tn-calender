@@ -58,6 +58,16 @@ interface MoiDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertEntries(items: List<MoiEntryEntity>)
+
+    @Query("SELECT * FROM moi_function WHERE id = :id")
+    fun observeFunction(id: Long): Flow<MoiFunctionEntity?>
+
+    @Query("SELECT * FROM moi_entry WHERE functionId = :functionId ORDER BY createdAtMillis")
+    suspend fun entriesFor(functionId: Long): List<MoiEntryEntity>
+
+    /** Child entries go with their function (ON DELETE CASCADE). */
+    @Query("DELETE FROM moi_function")
+    suspend fun clearAll()
 }
 
 @Dao
@@ -91,6 +101,15 @@ interface ChitDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertInstallments(items: List<ChitInstallmentEntity>)
+
+    @Query("SELECT * FROM chit_group WHERE id = :id")
+    fun observeGroup(id: Long): Flow<ChitGroupEntity?>
+
+    @Query("SELECT * FROM chit_installment")
+    fun observeAllInstallments(): Flow<List<ChitInstallmentEntity>>
+
+    @Query("DELETE FROM chit_group")
+    suspend fun clearAll()
 }
 
 @Dao
@@ -118,6 +137,12 @@ interface NoteDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<NoteEntity>)
+
+    @Query("SELECT * FROM note WHERE id = :id")
+    suspend fun get(id: Long): NoteEntity?
+
+    @Query("DELETE FROM note")
+    suspend fun clearAll()
 }
 
 @Dao
@@ -139,6 +164,9 @@ interface ExpiryDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<ExpiryItemEntity>)
+
+    @Query("DELETE FROM expiry_item")
+    suspend fun clearAll()
 }
 
 @Dao
@@ -178,6 +206,21 @@ interface InvoiceDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertItems(items: List<InvoiceItemEntity>)
+
+    @Query("SELECT * FROM invoice WHERE id = :id")
+    fun observeInvoice(id: Long): Flow<InvoiceEntity?>
+
+    @Query("SELECT * FROM invoice_item")
+    fun observeAllItems(): Flow<List<InvoiceItemEntity>>
+
+    @Query("SELECT * FROM invoice WHERE id = :id")
+    suspend fun getInvoice(id: Long): InvoiceEntity?
+
+    @Query("DELETE FROM invoice_item WHERE invoiceId = :invoiceId")
+    suspend fun deleteItemsFor(invoiceId: Long)
+
+    @Query("DELETE FROM invoice")
+    suspend fun clearAll()
 }
 
 @Dao
@@ -196,4 +239,10 @@ interface WaterDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<WaterLogEntity>)
+
+    @Query("SELECT COALESCE(SUM(amountMl), 0) FROM water_log WHERE timestampMillis BETWEEN :fromMillis AND :toMillis")
+    suspend fun totalBetween(fromMillis: Long, toMillis: Long): Int
+
+    @Query("DELETE FROM water_log")
+    suspend fun clearAll()
 }

@@ -17,6 +17,8 @@ import com.tamilnaatkaatti.pro.engine.panchangam.KalamMode
 import com.tamilnaatkaatti.pro.engine.panchangam.Locations
 import com.tamilnaatkaatti.pro.engine.panchangam.Rasi
 import com.tamilnaatkaatti.pro.notify.DailyNotifier
+import com.tamilnaatkaatti.pro.data.db.NoteEntity
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -83,6 +85,12 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
         val events = index.inMonth(month)
         return MonthData(month, days, events.groupBy { it.localDate }, events)
     }
+
+    fun notesFor(date: LocalDate): Flow<List<NoteEntity>> = container.database.noteDao().observeForDay(date.toEpochDay())
+
+    fun noteDays(month: YearMonth): Flow<Set<LocalDate>> =
+        container.database.noteDao().observeDaysWithNotes(month.atDay(1).toEpochDay(), month.atEndOfMonth().toEpochDay())
+            .map { days -> days.map { LocalDate.ofEpochDay(it) }.toSet() }
 
     fun setLanguage(value: AppLanguage) = viewModelScope.launch { container.settingsRepository.setLanguage(value) }
     fun setTheme(value: ThemeChoice) = viewModelScope.launch { container.settingsRepository.setTheme(value) }

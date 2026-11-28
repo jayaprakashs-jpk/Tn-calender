@@ -26,7 +26,19 @@ Phase 2 is in this repo too:
 - Daily morning notification at a time you pick, with Tamil date, Nalla Neram, Rahu Kalam and festival.
 - 4 themes, applied to the app and to the share image.
 
-Phase 3 (Moi, Chit, Invoice, Age, Expiry, Water, Notes, Sounds, Backup) is not built yet. Its database tables already exist.
+Phase 3 is in this repo too (Tools tab):
+
+- Moi Ledger: functions, entries (name, village, amount, received or given), live totals, search, CSV and PDF export.
+- Chit Fund: group setup, one row per month, auction discount, dividend and payable worked out for you, paid status.
+- Invoice: customer, item list, discount, tax, totals, PDF save and PDF share.
+- Age Calculator and Age Difference.
+- Expiry Manager: medicines, documents, groceries, with a daily alert check.
+- Water Reminder: daily goal, quick add, interval reminders inside your waking hours.
+- Notes and To-Do tied to calendar dates, with optional reminders. Shown on the daily sheet and as a dot on the month grid.
+- Devotional Sounds: temple bell and Om, made inside the app (no audio files).
+- JSON Backup and Restore of every table.
+
+Exports and backups use the Android file picker, so the app needs no storage permission.
 
 ## Get the APK
 
@@ -69,6 +81,9 @@ Limits: gochara only. It does not know your lagnam or dasa periods, so it cannot
 - **Muslim holidays** depend on moon sighting.
 - **Porutham** checks stars and rasis only. Some rules (Rasi, Vasiyam, Stree Deergham cut-offs) differ between families and books. The rules are plain code in `engine/.../astrology/Porutham.kt`.
 - **Notification time** uses WorkManager. Android can delay it by a few minutes in battery saver. Exact alarms would need an extra permission.
+- **Chit maths** assumes the common auction rule: discount minus commission, shared equally by all members. Some chit companies split it another way. The rule lives in `engine/.../tools/Calculators.kt`.
+- **Water reminders** cannot run more often than every 15 minutes (an Android limit).
+- **Restore replaces data.** It does not merge. It runs in one transaction, so a bad file changes nothing.
 - **Vakya Guru Peyarchi** dates are weeks apart from Drik ones (for 2026 Vakya says 26 May). The app shows Drik.
 
 ## Editing the holiday file

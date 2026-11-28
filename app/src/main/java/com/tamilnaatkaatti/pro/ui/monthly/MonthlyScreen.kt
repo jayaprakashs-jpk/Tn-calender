@@ -38,7 +38,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -131,6 +133,7 @@ private fun MonthPage(viewModel: MainViewModel, settings: AppSettings, month: Ye
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         return
     }
+    val noteDays by remember(month) { viewModel.noteDays(month) }.collectAsState(emptySet())
     val datesWithEvents = loaded.eventsByDate.keys.sorted()
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -139,7 +142,7 @@ private fun MonthPage(viewModel: MainViewModel, settings: AppSettings, month: Ye
     ) {
         item { TamilMonthsLine(loaded) }
         item { WeekdayHeader() }
-        item { MonthGrid(loaded, today, onOpenDay) }
+        item { MonthGrid(loaded, noteDays, today, onOpenDay) }
         item {
             Text(
                 tr(S.festivals),
@@ -198,7 +201,7 @@ private fun WeekdayHeader() {
 }
 
 @Composable
-private fun MonthGrid(data: MonthData, today: LocalDate, onOpenDay: (LocalDate) -> Unit) {
+private fun MonthGrid(data: MonthData, noteDays: Set<LocalDate>, today: LocalDate, onOpenDay: (LocalDate) -> Unit) {
     val lead = data.month.atDay(1).dayOfWeek.value % 7
     val total = lead + data.days.size
     val weeks = (total + 6) / 7
@@ -210,7 +213,7 @@ private fun MonthGrid(data: MonthData, today: LocalDate, onOpenDay: (LocalDate) 
                     Box(Modifier.weight(1f).aspectRatio(0.78f)) {
                         if (index in data.days.indices) {
                             val day = data.days[index]
-                            DayCell(day, data.eventsByDate[day.date].orEmpty(), day.date == today) { onOpenDay(day.date) }
+                            DayCell(day, data.eventsByDate[day.date].orEmpty(), day.date in noteDays, day.date == today) { onOpenDay(day.date) }
                         }
                     }
                 }
@@ -220,7 +223,7 @@ private fun MonthGrid(data: MonthData, today: LocalDate, onOpenDay: (LocalDate) 
 }
 
 @Composable
-private fun DayCell(day: DaySummary, events: List<CalendarEvent>, isToday: Boolean, onClick: () -> Unit) {
+private fun DayCell(day: DaySummary, events: List<CalendarEvent>, hasNote: Boolean, isToday: Boolean, onClick: () -> Unit) {
     val pal = LocalSheetPalette.current
     val holiday = events.any { it.holiday }
     val red = holiday || day.weekday == TamilWeekday.SUNDAY
@@ -263,6 +266,7 @@ private fun DayCell(day: DaySummary, events: List<CalendarEvent>, isToday: Boole
             if (events.any { it.kind == EventKind.FESTIVAL || it.kind == EventKind.GOVT_HOLIDAY }) Dot(pal.holiday, null)
             if (events.any { it.kind == EventKind.MUHURTHAM }) Dot(pal.good, null)
             if (events.any { it.kind == EventKind.VIRATHAM }) Dot(pal.accent, null)
+            if (hasNote) Dot(pal.header, null)
         }
     }
 }

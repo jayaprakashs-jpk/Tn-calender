@@ -3,6 +3,7 @@ package com.tamilnaatkaatti.pro
 import android.app.Application
 import com.tamilnaatkaatti.pro.di.AppContainer
 import com.tamilnaatkaatti.pro.notify.DailyNotifier
+import com.tamilnaatkaatti.pro.notify.ToolScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -26,6 +27,8 @@ class TamilNaatkaattiApp : Application() {
             if (s.dailyNotification) {
                 DailyNotifier.schedule(this@TamilNaatkaattiApp, s.notificationHour, s.notificationMinute, s.locationId, replace = false)
             }
+            if (s.expiryAlerts) ToolScheduler.scheduleExpiryCheck(this@TamilNaatkaattiApp)
+            if (s.waterReminder) ToolScheduler.scheduleWater(this@TamilNaatkaattiApp, s.waterIntervalMinutes)
         }
     }
 }

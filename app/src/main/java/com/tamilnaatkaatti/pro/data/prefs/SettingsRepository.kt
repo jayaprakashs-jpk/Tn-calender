@@ -13,6 +13,7 @@ import com.tamilnaatkaatti.pro.engine.panchangam.KalamMode
 import com.tamilnaatkaatti.pro.engine.panchangam.Rasi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 
@@ -30,6 +31,14 @@ data class AppSettings(
     val dailyNotification: Boolean = false,
     val notificationHour: Int = 6,
     val notificationMinute: Int = 0,
+    val waterReminder: Boolean = false,
+    val waterIntervalMinutes: Int = 60,
+    val waterStartHour: Int = 7,
+    val waterEndHour: Int = 21,
+    val waterGoalMl: Int = 2500,
+    val expiryAlerts: Boolean = true,
+    /** Printed at the top of invoices. */
+    val businessName: String = "",
 )
 
 private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
@@ -46,6 +55,13 @@ class SettingsRepository(context: Context) {
         val NOTIFY = booleanPreferencesKey("daily_notification")
         val NOTIFY_HOUR = intPreferencesKey("notification_hour")
         val NOTIFY_MINUTE = intPreferencesKey("notification_minute")
+        val WATER = booleanPreferencesKey("water_reminder")
+        val WATER_INTERVAL = intPreferencesKey("water_interval")
+        val WATER_START = intPreferencesKey("water_start")
+        val WATER_END = intPreferencesKey("water_end")
+        val WATER_GOAL = intPreferencesKey("water_goal")
+        val EXPIRY = booleanPreferencesKey("expiry_alerts")
+        val BUSINESS = stringPreferencesKey("business_name")
     }
 
     val settings: Flow<AppSettings> = store.data
@@ -61,8 +77,18 @@ class SettingsRepository(context: Context) {
                 dailyNotification = p[Keys.NOTIFY] ?: defaults.dailyNotification,
                 notificationHour = (p[Keys.NOTIFY_HOUR] ?: defaults.notificationHour).coerceIn(0, 23),
                 notificationMinute = (p[Keys.NOTIFY_MINUTE] ?: defaults.notificationMinute).coerceIn(0, 59),
+                waterReminder = p[Keys.WATER] ?: defaults.waterReminder,
+                waterIntervalMinutes = (p[Keys.WATER_INTERVAL] ?: defaults.waterIntervalMinutes).coerceIn(15, 240),
+                waterStartHour = (p[Keys.WATER_START] ?: defaults.waterStartHour).coerceIn(0, 23),
+                waterEndHour = (p[Keys.WATER_END] ?: defaults.waterEndHour).coerceIn(0, 23),
+                waterGoalMl = (p[Keys.WATER_GOAL] ?: defaults.waterGoalMl).coerceIn(500, 6000),
+                expiryAlerts = p[Keys.EXPIRY] ?: defaults.expiryAlerts,
+                businessName = p[Keys.BUSINESS] ?: defaults.businessName,
             )
         }
+
+    /** The current settings, read once. */
+    suspend fun settingsOnce(): AppSettings = settings.first()
 
     suspend fun setLanguage(value: AppLanguage) = store.edit { it[Keys.LANGUAGE] = value.name }
     suspend fun setTheme(value: ThemeChoice) = store.edit { it[Keys.THEME] = value.name }
@@ -75,6 +101,17 @@ class SettingsRepository(context: Context) {
         it[Keys.NOTIFY_HOUR] = hour.coerceIn(0, 23)
         it[Keys.NOTIFY_MINUTE] = minute.coerceIn(0, 59)
     }
+
+    suspend fun setWater(enabled: Boolean, intervalMinutes: Int, startHour: Int, endHour: Int, goalMl: Int) = store.edit {
+        it[Keys.WATER] = enabled
+        it[Keys.WATER_INTERVAL] = intervalMinutes.coerceIn(15, 240)
+        it[Keys.WATER_START] = startHour.coerceIn(0, 23)
+        it[Keys.WATER_END] = endHour.coerceIn(0, 23)
+        it[Keys.WATER_GOAL] = goalMl.coerceIn(500, 6000)
+    }
+
+    suspend fun setExpiryAlerts(enabled: Boolean) = store.edit { it[Keys.EXPIRY] = enabled }
+    suspend fun setBusinessName(name: String) = store.edit { it[Keys.BUSINESS] = name.take(80) }
 
     private inline fun <reified E : Enum<E>> enumOrDefault(raw: String?, default: E): E =
         raw?.let { name -> enumValues<E>().firstOrNull { it.name == name } } ?: default

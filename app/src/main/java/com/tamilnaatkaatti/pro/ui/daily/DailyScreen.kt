@@ -26,6 +26,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -56,7 +57,7 @@ import kotlin.math.abs
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DailyScreen(viewModel: MainViewModel, settings: AppSettings) {
+fun DailyScreen(viewModel: MainViewModel, settings: AppSettings, onOpenNotes: (LocalDate) -> Unit) {
     val lang = LocalLanguage.current
     val selected by viewModel.selectedDate.collectAsStateWithLifecycle()
     val holidayInfo by viewModel.holidayInfo.collectAsStateWithLifecycle()
@@ -121,7 +122,7 @@ fun DailyScreen(viewModel: MainViewModel, settings: AppSettings) {
             modifier = Modifier.padding(padding).fillMaxSize(),
             key = { it },
         ) { page ->
-            DayPage(viewModel, settings, CalendarRange.dateAt(page), holidayInfo.error)
+            DayPage(viewModel, settings, CalendarRange.dateAt(page), holidayInfo.error, onOpenNotes)
         }
     }
 
@@ -135,7 +136,8 @@ fun DailyScreen(viewModel: MainViewModel, settings: AppSettings) {
 }
 
 @Composable
-private fun DayPage(viewModel: MainViewModel, settings: AppSettings, date: LocalDate, holidayError: String?) {
+private fun DayPage(viewModel: MainViewModel, settings: AppSettings, date: LocalDate, holidayError: String?, onOpenNotes: (LocalDate) -> Unit) {
+    val notes by remember(date) { viewModel.notesFor(date) }.collectAsState(emptyList())
     val data by produceState<DayData?>(initialValue = null, date, settings.locationId, settings.kalamMode) {
         value = viewModel.loadDay(date, settings.locationId, settings.kalamMode)
     }
@@ -145,7 +147,7 @@ private fun DayPage(viewModel: MainViewModel, settings: AppSettings, date: Local
             CircularProgressIndicator()
         }
     } else {
-        DailySheet(loaded, holidayError)
+        DailySheet(loaded, holidayError, notes) { onOpenNotes(date) }
     }
 }
 

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
@@ -51,6 +52,30 @@ import com.tamilnaatkaatti.pro.ui.i18n.S
 import com.tamilnaatkaatti.pro.ui.i18n.tr
 import com.tamilnaatkaatti.pro.ui.monthly.MonthlyScreen
 import com.tamilnaatkaatti.pro.ui.settings.SettingsScreen
+import com.tamilnaatkaatti.pro.ui.i18n.TS
+import com.tamilnaatkaatti.pro.ui.tools.AgeScreen
+import com.tamilnaatkaatti.pro.ui.tools.BackupScreen
+import com.tamilnaatkaatti.pro.ui.tools.BackupViewModel
+import com.tamilnaatkaatti.pro.ui.tools.ChitDetailScreen
+import com.tamilnaatkaatti.pro.ui.tools.ChitListScreen
+import com.tamilnaatkaatti.pro.ui.tools.ChitViewModel
+import com.tamilnaatkaatti.pro.ui.tools.ExpiryScreen
+import com.tamilnaatkaatti.pro.ui.tools.ExpiryViewModel
+import com.tamilnaatkaatti.pro.ui.tools.InvoiceEditScreen
+import com.tamilnaatkaatti.pro.ui.tools.InvoiceListScreen
+import com.tamilnaatkaatti.pro.ui.tools.InvoiceViewModel
+import com.tamilnaatkaatti.pro.ui.tools.MoiDetailScreen
+import com.tamilnaatkaatti.pro.ui.tools.MoiListScreen
+import com.tamilnaatkaatti.pro.ui.tools.MoiViewModel
+import com.tamilnaatkaatti.pro.ui.tools.NotesScreen
+import com.tamilnaatkaatti.pro.ui.tools.NotesViewModel
+import com.tamilnaatkaatti.pro.ui.tools.SoundsScreen
+import com.tamilnaatkaatti.pro.ui.tools.SoundsViewModel
+import com.tamilnaatkaatti.pro.ui.tools.ToolRoutes
+import com.tamilnaatkaatti.pro.ui.tools.ToolsHubScreen
+import com.tamilnaatkaatti.pro.ui.tools.WaterScreen
+import com.tamilnaatkaatti.pro.ui.tools.WaterViewModel
+import com.tamilnaatkaatti.pro.ui.tools.lambdaFactory
 import com.tamilnaatkaatti.pro.ui.theme.TamilNaatkaattiTheme
 import com.tamilnaatkaatti.pro.ui.theme.isDark
 
@@ -66,6 +91,7 @@ private val tabs = listOf(
     Tab(Routes.DAILY, S.daily, Icons.Filled.Home),
     Tab(Routes.MONTHLY, S.monthly, Icons.Filled.DateRange),
     Tab(AstroRoutes.HUB, S.astrology, Icons.Filled.Star),
+    Tab(ToolRoutes.HUB, TS.tools, Icons.Filled.Build),
     Tab(Routes.SETTINGS, S.settings, Icons.Filled.Settings),
 )
 
@@ -105,6 +131,16 @@ private fun AppScaffold(viewModel: MainViewModel, settings: AppSettings) {
     val container = (LocalContext.current.applicationContext as TamilNaatkaattiApp).container
     val astroViewModel: AstroViewModel = composeViewModel(factory = AstroViewModel.factory(container))
     val selectedDate by viewModel.selectedDate.collectAsStateWithLifecycle()
+    // Tool ViewModels live as long as the screen host, so list and detail screens share one.
+    val moiVm: MoiViewModel = composeViewModel(factory = lambdaFactory { MoiViewModel(container) })
+    val chitVm: ChitViewModel = composeViewModel(factory = lambdaFactory { ChitViewModel(container) })
+    val invoiceVm: InvoiceViewModel = composeViewModel(factory = lambdaFactory { InvoiceViewModel(container) })
+    val expiryVm: ExpiryViewModel = composeViewModel(factory = lambdaFactory { ExpiryViewModel(container) })
+    val waterVm: WaterViewModel = composeViewModel(factory = lambdaFactory { WaterViewModel(container) })
+    val notesVm: NotesViewModel = composeViewModel(factory = lambdaFactory { NotesViewModel(container) })
+    val soundsVm: SoundsViewModel = composeViewModel(factory = lambdaFactory { SoundsViewModel() })
+    val backupVm: BackupViewModel = composeViewModel(factory = lambdaFactory { BackupViewModel(container) })
+    val back: () -> Unit = { navController.popBackStack() }
     Scaffold(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -115,7 +151,13 @@ private fun AppScaffold(viewModel: MainViewModel, settings: AppSettings) {
             startDestination = Routes.DAILY,
             modifier = Modifier.padding(padding),
         ) {
-            composable(Routes.DAILY) { DailyScreen(viewModel, settings) }
+            composable(Routes.DAILY) {
+                DailyScreen(viewModel, settings, onOpenNotes = { date ->
+                    notesVm.date.value = date
+                    notesVm.showAll.value = false
+                    navController.navigate(ToolRoutes.NOTES)
+                })
+            }
             composable(Routes.MONTHLY) {
                 MonthlyScreen(viewModel, settings, onOpenDay = { date ->
                     viewModel.selectDate(date)
@@ -133,6 +175,19 @@ private fun AppScaffold(viewModel: MainViewModel, settings: AppSettings) {
             composable(AstroRoutes.GURU) { GuruPeyarchiScreen(astroViewModel, settings, onBack = { navController.popBackStack() }) }
             composable(AstroRoutes.PORUTHAM) { PoruthamScreen(astroViewModel, onBack = { navController.popBackStack() }) }
             composable(AstroRoutes.GUIDE) { AstroGuideScreen(astroViewModel, onBack = { navController.popBackStack() }) }
+            composable(ToolRoutes.HUB) { ToolsHubScreen(onOpen = { navController.navigate(it) }) }
+            composable(ToolRoutes.MOI) { MoiListScreen(moiVm, onOpen = { navController.navigate(ToolRoutes.MOI_DETAIL) }, onBack = back) }
+            composable(ToolRoutes.MOI_DETAIL) { MoiDetailScreen(moiVm, onBack = back) }
+            composable(ToolRoutes.CHIT) { ChitListScreen(chitVm, onOpen = { navController.navigate(ToolRoutes.CHIT_DETAIL) }, onBack = back) }
+            composable(ToolRoutes.CHIT_DETAIL) { ChitDetailScreen(chitVm, onBack = back) }
+            composable(ToolRoutes.INVOICE) { InvoiceListScreen(invoiceVm, onOpen = { navController.navigate(ToolRoutes.INVOICE_EDIT) }, onBack = back) }
+            composable(ToolRoutes.INVOICE_EDIT) { InvoiceEditScreen(invoiceVm, onBack = back) }
+            composable(ToolRoutes.AGE) { AgeScreen(onBack = back) }
+            composable(ToolRoutes.EXPIRY) { ExpiryScreen(expiryVm, settings, onBack = back) }
+            composable(ToolRoutes.WATER) { WaterScreen(waterVm, settings, onBack = back) }
+            composable(ToolRoutes.NOTES) { NotesScreen(notesVm, onBack = back) }
+            composable(ToolRoutes.SOUNDS) { SoundsScreen(soundsVm, onBack = back) }
+            composable(ToolRoutes.BACKUP) { BackupScreen(backupVm, onBack = back) }
             composable(Routes.SETTINGS) { SettingsScreen(viewModel, settings) }
         }
     }

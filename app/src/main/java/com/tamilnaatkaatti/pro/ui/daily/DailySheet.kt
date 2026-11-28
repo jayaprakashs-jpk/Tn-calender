@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tamilnaatkaatti.pro.data.prefs.AppLanguage
+import com.tamilnaatkaatti.pro.data.db.NoteEntity
 import com.tamilnaatkaatti.pro.engine.calendar.CalendarEvent
 import com.tamilnaatkaatti.pro.engine.panchangam.Bilingual
 import com.tamilnaatkaatti.pro.engine.panchangam.DayPanchangam
@@ -45,6 +46,7 @@ import com.tamilnaatkaatti.pro.ui.common.InfoCard
 import com.tamilnaatkaatti.pro.ui.common.InfoRow
 import com.tamilnaatkaatti.pro.ui.i18n.LocalLanguage
 import com.tamilnaatkaatti.pro.ui.i18n.S
+import com.tamilnaatkaatti.pro.ui.i18n.TS
 import com.tamilnaatkaatti.pro.ui.i18n.text
 import com.tamilnaatkaatti.pro.ui.i18n.tr
 import com.tamilnaatkaatti.pro.ui.theme.LocalSheetPalette
@@ -52,7 +54,7 @@ import com.tamilnaatkaatti.pro.ui.theme.bigDateStyle
 import java.time.LocalDate
 
 @Composable
-fun DailySheet(data: DayData, holidayError: String?) {
+fun DailySheet(data: DayData, holidayError: String?, notes: List<NoteEntity>, onOpenNotes: () -> Unit) {
     val p = data.panchangam
     Column(
         Modifier
@@ -62,6 +64,7 @@ fun DailySheet(data: DayData, holidayError: String?) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SheetHeader(p, data.events)
+        NotesCard(notes, onOpenNotes)
         TimesCard(p)
         DayQualityCard(p)
         PanchangamCard(p)
@@ -148,6 +151,22 @@ private fun EventChip(event: CalendarEvent) {
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
             style = MaterialTheme.typography.labelLarge,
         )
+    }
+}
+
+@Composable
+private fun NotesCard(notes: List<NoteEntity>, onOpenNotes: () -> Unit) {
+    val pal = LocalSheetPalette.current
+    InfoCard(tr(TS.notesForDay)) {
+        notes.take(5).forEach { n ->
+            Text(
+                (if (n.isTodo) (if (n.isDone) "☑ " else "☐ ") else "• ") + n.title,
+                color = if (n.isDone) pal.mutedInk else pal.ink,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        if (notes.size > 5) Text("+${notes.size - 5}", color = pal.mutedInk)
+        TextButton(onClick = onOpenNotes) { Text(if (notes.isEmpty()) tr(TS.newNote) else tr(TS.openNotes)) }
     }
 }
 
